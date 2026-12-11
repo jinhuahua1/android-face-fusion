@@ -1,6 +1,8 @@
 package com.pv.androidfacefusion;
 
 import android.content.Context;
+import android.os.Build;
+import android.os.Environment;
 import android.util.Log;
 
 import java.io.BufferedInputStream;
@@ -44,6 +46,49 @@ public class ModelDownloader {
     private final Context context;
     private DownloadCallback callback;
     
+    // ================= 跨重装模型目录 =================
+    // 模型存到公共 Download/AI换脸模型/，卸载重装不再重新下载。
+    // 需要「所有文件访问」权限（启动时 App 会引导授权）；未授权时回退应用私有目录。
+    private static final String PUBLIC_DIR_NAME = "AI换脸模型";
+
+    private static boolean hasAllFilesAccess() {
+        return Build.VERSION.SDK_INT >= 30 && Environment.isExternalStorageManager();
+    }
+
+    private static File publicModelDir() {
+        File dir = new File(Environment.getExternalStoragePublicDirectory(
+                Environment.DIRECTORY_DOWNLOADS), PUBLIC_DIR_NAME);
+        if (!dir.exists()) dir.mkdirs();
+        return dir;
+    }
+
+    /** 优先公共目录；未授权时用私有目录（旧行为）。 */
+    private File modelDir() {
+        if (hasAllFilesAccess()) {
+            File pub = publicModelDir();
+            // 迁移：私有目录里已有完整模型时搬过去，一次性，之后卸载重装零下载
+            File legacy = context.getFilesDir();
+            for (String name : new String[]{"det_10g.onnx", "w600k_r50.onnx", "inswapper_128.onnx"}) {
+                File src = new File(legacy, name);
+                File dst = new File(pub, name);
+                if (!dst.exists() && src.exists() && src.length() >= getMinExpectedSize(name)) {
+                    try (java.io.FileInputStream in = new java.io.FileInputStream(src);
+                         java.io.FileOutputStream out = new java.io.FileOutputStream(dst)) {
+                        byte[] buf = new byte[1 << 20];
+                        int n;
+                        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                        out.getFD().sync();
+                        android.util.Log.i(TAG, "已迁移模型到公共目录：" + name);
+                    } catch (Exception e) {
+                        android.util.Log.w(TAG, "迁移失败（忽略，走下载）：" + name);
+                    }
+                }
+            }
+            return pub;
+        }
+        return context.getFilesDir();
+    }
+
     public ModelDownloader(Context context) {
         this.context = context.getApplicationContext();
     }
@@ -56,7 +101,7 @@ public class ModelDownloader {
      * Get the file path for a model, downloading if necessary with resumption and retries
      */
     public File getModelFile(String modelName) throws Exception {
-        File modelFile = new File(context.getFilesDir(), modelName);
+        File modelFile = new File(modelDir(), modelName);
         
         if (modelFile.exists() && modelFile.length() > 0) {
             long minExpectedSize = getMinExpectedSize(modelName);
@@ -99,9 +144,10 @@ public class ModelDownloader {
     }
     
     public boolean areAllModelsDownloaded() {
-        File detFile = new File(context.getFilesDir(), "det_10g.onnx");
-        File recFile = new File(context.getFilesDir(), "w600k_r50.onnx");
-        File swapFile = new File(context.getFilesDir(), "inswapper_128.onnx");
+        File base = modelDir();
+        File detFile = new File(base, "det_10g.onnx");
+        File recFile = new File(base, "w600k_r50.onnx");
+        File swapFile = new File(base, "inswapper_128.onnx");
         
         return detFile.exists() && detFile.length() >= getMinExpectedSize("det_10g.onnx") &&
                recFile.exists() && recFile.length() >= getMinExpectedSize("w600k_r50.onnx") &&

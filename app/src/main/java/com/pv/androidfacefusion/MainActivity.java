@@ -10,6 +10,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.RectF;
 import android.net.Uri;
 import android.os.Build;
+import android.provider.Settings;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
@@ -1077,6 +1078,20 @@ public class MainActivity extends AppCompatActivity implements SavedFacesAdapter
     }
 
     private void requestPermissions() {
+        // 跨重装模型：模型未就绪时引导授予「所有文件访问」，模型存公共目录
+        if (android.os.Build.VERSION.SDK_INT >= 30 && !Environment.isExternalStorageManager()) {
+            ModelDownloader dl0 = new ModelDownloader(this);
+            if (!dl0.areAllModelsDownloaded()) {
+                Toast.makeText(this, "为避免重装后重复下载模型（739MB），请在接下来的页面允许「所有文件访问」", Toast.LENGTH_LONG).show();
+                try {
+                    startActivity(new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                            Uri.parse("package:" + getPackageName())));
+                } catch (Exception e) {
+                    try { startActivity(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)); } catch (Exception ignored) {}
+                }
+            }
+        }
+
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.INTERNET)
             != PackageManager.PERMISSION_GRANTED) {
             permissionLauncher.launch(Manifest.permission.INTERNET);

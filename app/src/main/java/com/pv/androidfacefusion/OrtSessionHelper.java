@@ -28,6 +28,15 @@ public class OrtSessionHelper {
         try (OrtSession.SessionOptions options = new OrtSession.SessionOptions()) {
             options.setIntraOpNumThreads(optimalThreads);
             options.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT);
+
+            // NPU/GPU 加速：优先 NNAPI（骁龙上由厂商驱动映射到 Hexagon/GPU FP16）。
+            // 失败时自动回退 CPU，不影响功能。
+            try {
+                options.addNNAPI(true);
+                Log.i(TAG, "NNAPI execution provider enabled (FP16)");
+            } catch (Throwable t) {
+                Log.w(TAG, "NNAPI 不可用，回退 CPU：" + t);
+            }
             
             OrtSession session = env.createSession(modelPath, options);
             Log.i(tag, "Successfully initialized model on CPU with " + optimalThreads + " threads (ALL_OPT): " + modelPath);
