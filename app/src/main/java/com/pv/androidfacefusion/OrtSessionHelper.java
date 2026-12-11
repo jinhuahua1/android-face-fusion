@@ -32,8 +32,9 @@ public class OrtSessionHelper {
             // NPU/GPU 加速：优先 NNAPI（骁龙上由厂商驱动映射到 Hexagon/GPU FP16）。
             // 失败时自动回退 CPU，不影响功能。
             try {
-                options.addNNAPI(true);
-                Log.i(TAG, "NNAPI execution provider enabled (FP16)");
+                // ORT 1.32.0 的 API 是 addNnapi()（无参）；骁龙上 NNAPI 驱动映射到 Hexagon/GPU FP16
+                options.addNnapi();
+                Log.i(TAG, "NNAPI execution provider enabled");
             } catch (Throwable t) {
                 Log.w(TAG, "NNAPI 不可用，回退 CPU：" + t);
             }
