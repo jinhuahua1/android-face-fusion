@@ -12,7 +12,8 @@ android {
     }
 
     signingConfigs {
-        create("debug") {
+        // AGP 已内置 "debug" 配置，这里覆盖它的 storeFile 指向仓库里的固定密钥
+        getByName("debug") {
             storeFile = file("debug.keystore")
             storePassword = "android"
             keyAlias = "androiddebugkey"
