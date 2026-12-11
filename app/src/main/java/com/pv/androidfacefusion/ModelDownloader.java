@@ -21,10 +21,12 @@ public class ModelDownloader {
     
     // Model URLs - Primary and fallback mirrors
     private static final List<String> DET_MODEL_URLS = Arrays.asList(
+        "https://hf-mirror.com/leonelhs/insightface/resolve/main/det_10g.onnx",
         "https://huggingface.co/leonelhs/insightface/resolve/main/det_10g.onnx"
     );
     
     private static final List<String> REC_MODEL_URLS = Arrays.asList(
+        "https://hf-mirror.com/leonelhs/insightface/resolve/main/w600k_r50.onnx",
         "https://huggingface.co/leonelhs/insightface/resolve/main/w600k_r50.onnx"
     );
     
@@ -74,16 +76,16 @@ public class ModelDownloader {
         Exception lastException = null;
         for (String url : urls) {
             try {
-                Log.d(TAG, "Downloading " + modelName + " from " + url);
+                Log.d(TAG, "正在下载 " + modelName + " from " + url);
                 downloadModelWithRetry(url, modelFile, modelName);
                 return modelFile;
             } catch (Exception e) {
-                Log.e(TAG, "Failed downloading from " + url + ": " + e.getMessage());
+                Log.e(TAG, "下载失败 " + url + "：" + e.getMessage());
                 lastException = e;
             }
         }
         
-        throw new Exception("Failed to download " + modelName + " after trying all mirrors: " 
+        throw new Exception("所有镜像均下载失败：" + modelName + "：" 
             + (lastException != null ? lastException.getMessage() : "Unknown error"));
     }
 
@@ -148,7 +150,7 @@ public class ModelDownloader {
                 return; // Download succeeded
             } catch (Exception e) {
                 lastException = e;
-                Log.w(TAG, "Download attempt " + attempt + "/" + maxRetries + " failed for " + modelName + ": " + e.getMessage());
+                Log.w(TAG, "下载第 " + attempt + "/" + maxRetries + " 次失败：" + modelName + ": " + e.getMessage());
                 
                 if (attempt < maxRetries) {
                     try {
@@ -158,7 +160,7 @@ public class ModelDownloader {
             }
         }
         
-        throw new Exception("Failed after " + maxRetries + " attempts: " 
+        throw new Exception("重试 "+maxRetries+" 次后仍失败：" 
             + (lastException != null ? lastException.getMessage() : "Unknown error"));
     }
 
@@ -218,7 +220,7 @@ public class ModelDownloader {
                 callback.onComplete(modelName);
             }
             
-            Log.d(TAG, "Downloaded " + modelName + " successfully (" + downloadedBytes + " bytes)");
+            Log.d(TAG, "已下载 " + modelName + "（" + downloadedBytes + " bytes)");
         } finally {
             if (output != null) {
                 try { output.close(); } catch (Exception ignored) {}

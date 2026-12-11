@@ -37,7 +37,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Face Fusion"
+                        android:text="AI 换脸"
                         android:textSize="24sp"
                         android:textStyle="bold"
                         android:textColor="?attr/colorPrimary"
@@ -46,7 +46,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Swap faces between images using AI"
+                        android:text="用 AI 在图片之间交换人脸"
                         android:textSize="14sp"
                         android:gravity="center"
                         android:layout_marginTop="4dp" />
@@ -75,7 +75,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Standard Swap"
+                    android:text="普通换脸"
                     app:icon="@android:drawable/ic_menu_rotate" />
 
                 <com.google.android.material.button.MaterialButton
@@ -84,7 +84,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Face Library"
+                    android:text="人脸库"
                     app:icon="@android:drawable/ic_menu_myplaces" />
 
             </com.google.android.material.button.MaterialButtonToggleGroup>
@@ -118,7 +118,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Source Face (Face to extract)"
+                            android:text="源人脸（要提取的脸）"
                             android:textSize="16sp"
                             android:textStyle="bold"
                             android:layout_marginBottom="8dp" />
@@ -143,7 +143,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Local Image"
+                                android:text="本地图片"
                                 android:layout_marginEnd="8dp"
                                 app:icon="@android:drawable/ic_menu_gallery" />
 
@@ -152,7 +152,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="From URL"
+                                android:text="网址导入"
                                 app:icon="@android:drawable/ic_menu_upload" />
 
                         </LinearLayout>
@@ -179,7 +179,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Target Image (Face to replace)"
+                            android:text="目标图片（要替换的脸）"
                             android:textSize="16sp"
                             android:textStyle="bold"
                             android:layout_marginBottom="8dp" />
@@ -232,7 +232,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Local Image"
+                                android:text="本地图片"
                                 android:layout_marginEnd="8dp"
                                 app:icon="@android:drawable/ic_menu_gallery" />
 
@@ -241,7 +241,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="From URL"
+                                android:text="网址导入"
                                 app:icon="@android:drawable/ic_menu_upload" />
 
                         </LinearLayout>
@@ -255,7 +255,7 @@
                     android:id="@+id/btnProcess"
                     android:layout_width="match_parent"
                     android:layout_height="60dp"
-                    android:text="Swap Faces"
+                    android:text="开始换脸"
                     android:textSize="18sp"
                     app:icon="@android:drawable/ic_menu_rotate"
                     app:iconGravity="textStart"
@@ -266,7 +266,7 @@
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Reset"
+                    android:text="重置"
                     app:icon="@android:drawable/ic_menu_revert"
                     app:iconGravity="textStart"
                     android:layout_marginBottom="16dp" />
@@ -310,7 +310,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Saved Face Library"
+                                android:text="已存人脸库"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
 
@@ -319,7 +319,7 @@
                                 style="@style/Widget.Material3.Button.TonalButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="+ Add Face"
+                                android:text="＋添加人脸"
                                 app:icon="@android:drawable/ic_menu_add" />
 
                         </LinearLayout>
@@ -328,7 +328,7 @@
                             android:id="@+id/emptyLibraryText"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="No saved faces yet. Tap '+ Add Face' to store faces in your library!"
+                            android:text="还没有保存的人脸。点「＋添加人脸」把它存进人脸库！"
                             android:textSize="13sp"
                             android:textColor="?android:attr/textColorSecondary"
                             android:gravity="center"
@@ -366,7 +366,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Target Picture &amp; Face Mapping"
+                            android:text="目标图片与人脸对应"
                             android:textSize="16sp"
                             android:textStyle="bold"
                             android:layout_marginBottom="8dp" />
@@ -392,7 +392,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Local Image"
+                                android:text="本地图片"
                                 android:layout_marginEnd="8dp"
                                 app:icon="@android:drawable/ic_menu_gallery" />
 
@@ -401,7 +401,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="From URL"
+                                android:text="网址导入"
                                 app:icon="@android:drawable/ic_menu_upload" />
 
                         </LinearLayout>
@@ -433,7 +433,7 @@
                     android:id="@+id/btnLibraryProcess"
                     android:layout_width="match_parent"
                     android:layout_height="60dp"
-                    android:text="Swap Faces using Library"
+                    android:text="用人脸库换脸"
                     android:textSize="18sp"
                     app:icon="@android:drawable/ic_menu_rotate"
                     app:iconGravity="textStart"
@@ -444,7 +444,7 @@
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Reset Target"
+                    android:text="重置目标"
                     app:icon="@android:drawable/ic_menu_revert"
                     app:iconGravity="textStart"
                     android:layout_marginBottom="16dp" />
@@ -496,7 +496,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Result"
+                        android:text="结果"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:layout_marginBottom="8dp" />
@@ -520,7 +520,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginEnd="8dp"
-                            android:text="Save"
+                            android:text="保存"
                             app:icon="@android:drawable/ic_menu_save" />
 
                         <com.google.android.material.button.MaterialButton
@@ -529,7 +529,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Share"
+                            android:text="分享"
                             app:icon="@android:drawable/ic_menu_share" />
 
                     </LinearLayout>
@@ -577,7 +577,7 @@
                     android:id="@+id/overlayTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Setting up AI Models"
+                    android:text="正在准备 AI 模型"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:gravity="center"
@@ -587,7 +587,7 @@
                     android:id="@+id/overlayStatus"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Preparing..."
+                    android:text="准备中…"
                     android:textSize="14sp"
                     android:gravity="center"
                     android:layout_marginBottom="16dp" />

@@ -235,7 +235,7 @@ public class FaceFusionProcessor {
         // Detect all target faces
         List<FaceDetector.Face> targetFaces = faceDetector.detectFaces(targetImage);
         if (targetFaces.isEmpty()) {
-            throw new Exception("No face detected in target image");
+            throw new Exception("目标图中没有检测到人脸");
         }
         
         Bitmap result = targetImage.copy(Bitmap.Config.ARGB_8888, true);
