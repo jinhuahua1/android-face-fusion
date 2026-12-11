@@ -799,7 +799,7 @@ public class MainActivity extends AppCompatActivity implements SavedFacesAdapter
             chip.setChecked(true);
             targetFaceChipGroup.addView(chip);
         } else {
-            targetFaceStatusText.setText(检测到 " + targetFacesList.size() + " 张人脸。点图中人脸或下方标签进行选择：");
+            targetFaceStatusText.setText("检测到 " + targetFacesList.size() + " 张人脸。点图中人脸或下方标签进行选择：");
             targetFaceChipScrollView.setVisibility(View.VISIBLE);
 
             Chip allChip = createFaceChip("✨ 全选（" + targetFacesList.size() + "）", -1);
@@ -881,7 +881,7 @@ public class MainActivity extends AppCompatActivity implements SavedFacesAdapter
                         libraryTargetStatusText.setVisibility(View.VISIBLE);
                         targetMappingRecyclerView.setVisibility(View.GONE);
                     } else {
-                        libraryTargetStatusText.setText(检测到 " + libraryTargetFacesList.size() + " 张人脸。请为每张脸选择一个已存人脸：");
+                        libraryTargetStatusText.setText("检测到 " + libraryTargetFacesList.size() + " 张人脸。请为每张脸选择一个已存人脸：");
                         libraryTargetStatusText.setVisibility(View.VISIBLE);
                         targetMappingRecyclerView.setVisibility(View.VISIBLE);
                         targetMappingAdapter.setData(bitmap, libraryTargetFacesList, savedFaces);
